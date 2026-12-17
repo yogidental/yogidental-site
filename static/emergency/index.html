@@ -399,7 +399,9 @@ document.addEventListener('click',function(e){
   else if(h==='#book')gtag('event','emergency_book_click',{page_location:location.href});
 });
 window.addEventListener('message',function(e){
-  if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&typeof gtag==='function')gtag('event','emergency_booking_scheduled');
+  if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled')return;
+  var go=function(){location.href='/emergency/thank-you/'};
+  if(typeof gtag==='function'){gtag('event','emergency_booking_scheduled',{event_callback:go});setTimeout(go,800)}else go();
 });
 </script>
 </body>
